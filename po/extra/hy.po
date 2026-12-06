@@ -8,89 +8,94 @@ msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-19 21:42+0000\n"
-"PO-Revision-Date: 2018-12-10 10:41-0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-01 19:05+0000\n"
+"Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
+"Language-Team: Armenian <https://l10n.elementaryos.org/projects/settings/"
+"display-plug-extra/hy/>\n"
 "Language: hy\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.5\n"
 
 #: data/display.metainfo.xml.in:11
 msgid "Display Settings"
-msgstr ""
+msgstr "Էկրանի կարգավորումներ"
 
 #: data/display.metainfo.xml.in:12
 msgid "Configure resolution and position of monitors and projectors"
-msgstr ""
+msgstr "Կարգավորել մոնիտորների և պրոյեկտորների լուծաչափն ու դիրքը"
 
 #: data/display.metainfo.xml.in:27
 msgid "elementary, Inc."
-msgstr ""
+msgstr "elementary, Inc."
 
 #: data/display.metainfo.xml.in:35 data/display.metainfo.xml.in:47
 #: data/display.metainfo.xml.in:63 data/display.metainfo.xml.in:78
 #: data/display.metainfo.xml.in:96 data/display.metainfo.xml.in:109
 #: data/display.metainfo.xml.in:126
 msgid "Minor updates:"
-msgstr ""
+msgstr "Փոքր թարմացումներ՝"
 
 #: data/display.metainfo.xml.in:37 data/display.metainfo.xml.in:52
 #: data/display.metainfo.xml.in:66 data/display.metainfo.xml.in:80
 #: data/display.metainfo.xml.in:98 data/display.metainfo.xml.in:111
 #: data/display.metainfo.xml.in:128
 msgid "Updated translations"
-msgstr ""
+msgstr "Թարմացված թարգմանություններ"
 
 #: data/display.metainfo.xml.in:49
 msgid "Fix missing settings URI handlers"
-msgstr ""
+msgstr "Շտկվել են կարգավորումների բացակայող URI մշակիչները"
 
 #: data/display.metainfo.xml.in:50
 msgid "Dragging displays is now smoother"
-msgstr ""
+msgstr "Էկրանները քաշելն այժմ ավելի սահուն է"
 
 #: data/display.metainfo.xml.in:51
 msgid "Show an error dialog if errors occur"
 msgstr ""
+"Սխալներ առաջանալու դեպքում սկսել է ցուցադրվել սխալի երկխոսության պատուհան"
 
 #: data/display.metainfo.xml.in:65
 msgid "Redesign Night Light View"
-msgstr ""
+msgstr "Վերաձևավորվել է Գիշերային լույսի տեսքը"
 
 #: data/display.metainfo.xml.in:87
 msgid "Improvements:"
-msgstr ""
+msgstr "Բարելավումներ՝"
 
 #: data/display.metainfo.xml.in:89
 msgid "Move resolutions with a different aspect ratio to a submenu"
-msgstr ""
+msgstr "Կողմերի այլ հարաբերակցությամբ լուծաչափերը տեղափոխվել են ենթացանկ"
 
 #: data/display.metainfo.xml.in:90
 msgid "Improve brightness in the dark style"
-msgstr ""
+msgstr "Բարելավվել է պայծառությունը մուգ ոճում"
 
 #: data/display.metainfo.xml.in:92 data/display.metainfo.xml.in:105
 #: data/display.metainfo.xml.in:122
 msgid "Fixes:"
-msgstr ""
+msgstr "Շտկումներ՝"
 
 #: data/display.metainfo.xml.in:94
 msgid "Show display name on all workspaces"
-msgstr ""
+msgstr "Էկրանի անունը սկսել է ցուցադրվել բոլոր աշխատանքային տարածքներում"
 
 #: data/display.metainfo.xml.in:107
 msgid "Ensure the \"Use this display\" switch works in more circumstances"
 msgstr ""
+"Ապահովվել է, որ «Օգտագործել այս էկրանը» փոխարկիչն աշխատի ավելի շատ դեպքերում"
 
 #: data/display.metainfo.xml.in:118
 msgid "New features:"
-msgstr ""
+msgstr "Նոր հնարավորություններ՝"
 
 #: data/display.metainfo.xml.in:120
 msgid "Support 3× scaling"
-msgstr ""
+msgstr "Ավելացվել է 3× մասշտաբի աջակցություն"
 
 #: data/display.metainfo.xml.in:124
 msgid "Reliably detect accelerometers"
-msgstr ""
+msgstr "Ապահովվել է աքսելերոմետրերի հուսալի հայտնաբերումը"
