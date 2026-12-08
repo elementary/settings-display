@@ -30,6 +30,22 @@
   <update_contact>contact_at_elementary.io</update_contact>
 
   <releases>
+    <release version="9.0.0" date="2026-12-07" urgency="medium">
+      <description>
+        <p>Minor updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/settings-display/issues/412">Display Settings don't remember enabled/disabled state of displays when restoring configuration</issue>
+        <issue url="https://github.com/elementary/settings-display/issues/418">Displays layout in settings isn't updated after choosing Use previous settings</issue>
+        <issue url="https://github.com/elementary/settings-display/issues/424">Display overlaps another display when disabling Mirror Mode or a monitor</issue>
+        <issue url="https://github.com/elementary/settings-display/issues/446">Inactive monitor appears on top of the active one</issue>
+        <issue url="https://github.com/elementary/settings-display/issues/455">Rotation not applied on preview on initial load</issue>
+      </issues>
+    </release>
+
     <release version="8.0.3" date="2026-08-04" urgency="medium">
       <description>
         <p>Minor updates:</p>
