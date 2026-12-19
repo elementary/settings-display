@@ -48,8 +48,7 @@ public class Display.MonitorLayoutManager : GLib.Object {
                             // Set transform first, since modifying it changes the transform selected value, which
                             // triggers configuration and positions checks, mofifying x and y
                             virtual_monitor.transform = t;
-                            virtual_monitor.x = x;
-                            virtual_monitor.y = y;
+                            virtual_monitor.set_position (x, y);
                             virtual_monitor.primary = p;
                             virtual_monitor.is_active = e;
                         } else {

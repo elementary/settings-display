@@ -1,0 +1,57 @@
+name: Issue 430 CI
+
+on:
+  push:
+    branches: [main, "work/**", "fix/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [stable, unstable, development-target]
+    container:
+      image: ghcr.io/elementary/docker:${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: |
+          apt update
+          apt install -y meson libadwaita-1-dev libgranite-7-dev libpantheon-wayland-1-dev libswitchboard-3-dev valac
+
+      - name: Install visual smoke-test dependencies
+        if: matrix.version == 'unstable'
+        run: apt install -y mutter xvfb imagemagick
+
+      - name: Configure
+        run: |
+          if [ "${{ matrix.version }}" = "unstable" ]; then
+            meson setup build -Dvisual-smoke=true
+          else
+            meson setup build
+          fi
+
+      - name: Build
+        run: ninja -C build
+
+      - name: Run available tests
+        run: meson test -C build --print-errorlogs
+
+      - name: Run three-monitor GTK visual smoke test
+        if: matrix.version == 'unstable'
+        run: bash tests/run-visual-smoke.sh
+
+      - name: Upload visual smoke-test artifacts
+        if: always() && matrix.version == 'unstable'
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-430-visual-smoke
+          path: |
+            artifacts/issue-430-three-monitor-layout.png
+            artifacts/mutter.log
+            artifacts/visual-smoke.log
+          if-no-files-found: warn

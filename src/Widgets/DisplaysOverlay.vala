@@ -22,7 +22,6 @@
 
 public class Display.DisplaysOverlay : Gtk.Box {
     private const int SNAP_LIMIT = int.MAX - 1;
-    private const int MINIMUM_WIDGET_OFFSET = 50;
 
     public signal void configuration_changed (bool changed);
 
@@ -77,7 +76,19 @@ public class Display.DisplaysOverlay : Gtk.Box {
     construct {
         add_css_class (Granite.STYLE_CLASS_VIEW);
 
-        overlay = new Gtk.Overlay ();
+        overlay = new Gtk.Overlay () {
+            hexpand = true,
+            vexpand = true
+        };
+        // GtkOverlay sizes itself from its main child; overlay children do not
+        // contribute to its preferred size. Keep a minimal expanding base child
+        // so the monitor cards receive the full available layout area.
+        overlay.set_child (new Gtk.DrawingArea () {
+            content_width = 1,
+            content_height = 1,
+            hexpand = true,
+            vexpand = true
+        });
         append (overlay);
 
         display_widgets = new List<DisplayWidget> ();
@@ -102,7 +113,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
 
     static construct {
         var display_provider = new Gtk.CssProvider ();
-        display_provider.load_from_resource ("io/elementary/settings/display/Display.css");
+        display_provider.load_from_resource ("/io/elementary/settings/display/Display.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
@@ -136,8 +147,9 @@ public class Display.DisplaysOverlay : Gtk.Box {
     // dx & dy are screen offsets from the start of dragging
     private void on_drag_update (double dx, double dy) {
         if (!only_display && dragging_display != null) {
-            dragging_display.move_x ((int) ((dx - prev_dx) / current_ratio));
-            dragging_display.move_y ((int) ((dy - prev_dy) / current_ratio));
+            var delta_x = (int) ((dx - prev_dx) / current_ratio);
+            var delta_y = (int) ((dy - prev_dy) / current_ratio);
+            dragging_display.move_by (delta_x, delta_y);
             prev_dx = dx;
             prev_dy = dy;
         }
@@ -154,7 +166,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
     // virtual monitor geometry and any offsets when dragging.
     private bool get_child_position (Gtk.Widget widget, out Gdk.Rectangle allocation) {
         allocation = Gdk.Rectangle ();
-        if ((current_width != (get_width () - inactive_displays > 0 ? 96 : 0)) ||
+        if ((current_width != (get_width () - (inactive_displays > 0 ? 96 : 0))) ||
             (current_height != get_height ())) {
 
             calculate_ratio ();
@@ -415,248 +427,15 @@ public class Display.DisplaysOverlay : Gtk.Box {
     }
 
     private void verify_layout (DisplayWidget changed_widget) {
-        uint iteration = 0;
-        // Continues iterating while at least one widget gets moved (or too many iterations)
-        while (iteration < 10 &&
-              (check_intersects (changed_widget) ||
-              align_edges (changed_widget))
-        ) {
-            iteration++;
+        var layout_items = new Gee.ArrayList<Display.MonitorLayoutItem> ();
+        foreach (unowned var display_widget in display_widgets) {
+            layout_items.add (display_widget);
         }
 
-        set_origin_zero ();
+        var layout = new Display.MonitorLayout (layout_items);
+        layout.verify_layout (changed_widget);
         calculate_ratio ();
-
         check_configuration_change ();
     }
 
-    // Return true if a display moved
-    private bool align_edges (
-        DisplayWidget changed_widget,
-        bool moved = false,
-        uint level = 0
-    ) {
-        if (!changed_widget.virtual_monitor.is_active) {
-            return moved;
-        }
-        if (level > 10) {
-            warning ("Depth of edges alignment recursion exceeds limit (10)");
-            return moved;
-        }
-
-        int x, y, width, height;
-        Gdk.Rectangle overlap;
-        foreach (unowned var other_display_widget in display_widgets) {
-            if (!other_display_widget.virtual_monitor.is_active) {
-                continue;
-            }
-
-            if (other_display_widget == changed_widget) {
-                continue;
-            }
-
-            changed_widget.get_virtual_monitor_geometry (
-                out x,
-                out y,
-                out width,
-                out height
-            );
-            Gdk.Rectangle source_rect = {x, y, width, height};
-            int dx = 0, dy = 0;
-            int other_x, other_y, other_width, other_height;
-            other_display_widget.get_virtual_monitor_geometry (
-                out other_x,
-                out other_y,
-                out other_width,
-                out other_height
-            );
-
-            int dx_left = x - other_x;
-            int dx_right = (x + width) - (other_x + other_width);
-            int dy_top = y - other_y;
-            int dy_bottom = (y + height) - (other_y + other_height);
-
-            Gdk.Rectangle rect_top = {other_x, other_y - other_height, other_width, height};
-            Gdk.Rectangle rect_bottom = {other_x, other_y + other_height, other_width, height};
-            Gdk.Rectangle rect_left = {other_x - width, other_y, width, other_height};
-            Gdk.Rectangle rect_right = {other_x + other_width, other_y, width, other_height};
-            if (source_rect.intersect (rect_top, out overlap)) { // Move down
-                dy = other_y - (y + height);
-                if (dx_left.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dx = -dx_left;
-                } else if (dx_right.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dx = -dx_right;
-                }
-            } else if (source_rect.intersect (rect_bottom, out overlap)) {
-                dy = other_y + other_height - y;
-                if (dx_left.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dx = -dx_left;
-                } else if (dx_right.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dx = -dx_right;
-                }
-            } else if (source_rect.intersect (rect_left, out overlap)) {
-                dx = other_x - (x + width);
-                if (dy_top.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dy = -dy_top;
-                } else if (dy_bottom.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dy = -dy_bottom;
-                }
-            } else if (source_rect.intersect (rect_right, out overlap)) {
-                dx = (other_x + other_width) - x;
-                if (dy_top.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dy = -dy_top;
-                } else if (dy_bottom.abs () < MINIMUM_WIDGET_OFFSET) {
-                    dy = -dy_bottom;
-                }
-            }
-
-            other_display_widget.move_x (-dx);
-            other_display_widget.move_y (-dy);
-            moved = moved || dx != 0 || dy != 0;
-            if (dx != 0 || dy != 0) {
-                align_edges (other_display_widget, moved, ++level);
-            }
-        }
-
-        return moved;
-    }
-
-    // Ensure real monitor coords have origin of {0, 0}
-    private void set_origin_zero () {
-        int min_x = int.MAX;
-        int min_y = int.MAX;
-
-        foreach (unowned var display_widget in display_widgets) {
-            if (!display_widget.virtual_monitor.is_active) {
-                continue;
-            }
-
-            int x, y, width, height;
-            // assert (display_widget.delta_x == 0 && display_widget.delta_y == 0);
-            display_widget.get_virtual_monitor_geometry (
-                out x,
-                out y,
-                out width,
-                out height
-            );
-            min_x = int.min (min_x, x);
-            min_y = int.min (min_y, y);
-        }
-
-        if (min_x == 0 && min_y == 0) {
-            return;
-        }
-
-        foreach (unowned var display_widget in display_widgets) {
-            if (!display_widget.virtual_monitor.is_active) {
-                continue;
-            }
-
-            int x, y, width, height;
-            display_widget.get_virtual_monitor_geometry (
-                out x,
-                out y,
-                out width,
-                out height
-            );
-            display_widget.set_virtual_monitor_geometry (
-                x - min_x,
-                y - min_y,
-                width,
-                height
-            );
-        }
-
-        return;
-    }
-
-    // If widget is not contiguous with any other widgets -> move other widgets to fix
-    // Return true if a display moved
-    private bool check_intersects (
-        DisplayWidget changed_widget,
-        bool moved = false,
-        uint level = 0
-    ) {
-        if (only_display) {
-            return false;
-        }
-
-        if (!changed_widget.virtual_monitor.is_active) {
-            return moved;
-        }
-        if (level > 10) {
-            warning ("Depth of intersection checks recursion exceeds limit (10)");
-            return moved;
-        }
-
-        int x, y, width, height;
-        changed_widget.get_virtual_monitor_geometry (
-            out x,
-            out y,
-            out width,
-            out height
-        );
-
-        Gdk.Rectangle src_rect = { x, y, width, height };
-        foreach (unowned var other_display_widget in display_widgets) {
-            if (!other_display_widget.virtual_monitor.is_active) {
-                continue;
-            }
-
-            int distance_x = 0;
-            int distance_y = 0;
-            if (other_display_widget == changed_widget) {
-                continue;
-            }
-
-            int other_x, other_y, other_width, other_height;
-            other_display_widget.get_virtual_monitor_geometry (
-                out other_x,
-                out other_y,
-                out other_width,
-                out other_height
-            );
-            Gdk.Rectangle overlap;
-            Gdk.Rectangle other_rect = { other_x, other_y, other_width, other_height };
-            if (src_rect.intersect (other_rect, out overlap)) {
-                // delta to align on left of other
-                var dx_left = ((x + width) - other_x).abs ();
-                //delta to align on right of other
-                var dx_right = ((other_x + other_width) - x).abs ();
-                // delta to align on top of other
-                var dy_top = ((y + height) - other_y).abs ();
-                //delta to align on bottom of other
-                int dy_bottom = ((other_y + other_height) - y).abs ();
-                if (x < other_x) {
-                    if (y < other_y) {
-                        //Align on top/left of other
-                        distance_x = overlap.width > overlap.height ? 0 : dx_left;
-                        distance_y = overlap.width > overlap.height ? dy_top : 0;
-                    } else {
-                        //Align on bottom/left of other
-                        distance_x = overlap.width > overlap.height ? 0 : dx_left;
-                        distance_y = overlap.width > overlap.height ? -dy_bottom : 0;
-                    }
-                } else {
-                   if (y < other_y) {
-                       //Align on top/right of other
-                        distance_x = overlap.width > overlap.height ? 0 : -dx_right;
-                        distance_y = overlap.width > overlap.height ? dy_top : 0;
-                   } else {
-                       //Align on bottom/right of other
-                        distance_x = overlap.width > overlap.height ? 0 : -dx_right;
-                        distance_y = overlap.width > overlap.height ? -dy_bottom : 0;
-                   }
-                }
-
-                other_display_widget.move_x (distance_x);
-                other_display_widget.move_y (distance_y);
-                check_intersects (other_display_widget, moved, ++level);
-            }
-
-            moved = moved || distance_x != 0 || distance_y != 0;
-        }
-
-        return moved;
-    }
 }

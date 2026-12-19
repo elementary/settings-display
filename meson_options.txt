@@ -1,0 +1,1 @@
+option('visual-smoke', type: 'boolean', value: false, description: 'Build the Issue 430 GTK visual smoke-test host')
