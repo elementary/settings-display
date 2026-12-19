@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-19 21:42+0000\n"
+"POT-Creation-Date: 2026-12-13 20:09+0000\n"
 "PO-Revision-Date: 2018-05-29 12:21+0000\n"
 "Last-Translator: Romanic Ion Nicușor <contact.romanic@gmail.com>\n"
 "Language-Team: Moldovan <https://weblate.elementary.io/projects/switchboard/"
@@ -21,101 +21,101 @@ msgstr "Monitoare"
 msgid "Configure resolution and position of monitors and projectors"
 msgstr "Configurați rezoluția și poziția monitoarelor și proiectoarelor"
 
-#: src/DisplayPlug.vala:56 src/DisplayPlug.vala:121 src/DisplayPlug.vala:122
-#: src/DisplayPlug.vala:123 src/Views/NightLightView.vala:8
+#: src/DisplayPlug.vala:58 src/DisplayPlug.vala:117 src/DisplayPlug.vala:118
+#: src/DisplayPlug.vala:119 src/Views/NightLightView.vala:8
 msgid "Night Light"
 msgstr "Lumină de noapte"
 
-#: src/DisplayPlug.vala:62 src/DisplayPlug.vala:124 src/DisplayPlug.vala:125
-#: src/DisplayPlug.vala:126 src/DisplayPlug.vala:127
+#: src/DisplayPlug.vala:64 src/DisplayPlug.vala:107 src/DisplayPlug.vala:108
+#: src/DisplayPlug.vala:109 src/DisplayPlug.vala:110
 msgid "Filters"
 msgstr ""
 
-#: src/DisplayPlug.vala:116
+#: src/DisplayPlug.vala:102
 msgid "Screen Resolution"
 msgstr "Rezolutia ecranului"
 
-#: src/DisplayPlug.vala:117
+#: src/DisplayPlug.vala:103
 msgid "Primary display"
 msgstr "Afișaj primar"
 
-#: src/DisplayPlug.vala:118
+#: src/DisplayPlug.vala:104
 msgid "Screen mirroring"
 msgstr "Dublar ecranul"
 
-#: src/DisplayPlug.vala:119 src/Widgets/DisplayWidget.vala:133
+#: src/DisplayPlug.vala:105 src/Widgets/DisplayWidget.vala:125
 msgid "Screen Rotation"
 msgstr "Rotația ecranului"
 
-#: src/DisplayPlug.vala:120 src/Widgets/DisplayWidget.vala:261
+#: src/DisplayPlug.vala:106 src/Widgets/DisplayWidget.vala:231
 #, fuzzy
 msgid "Scaling factor"
 msgstr "Factorul de scalare:"
 
-#: src/DisplayPlug.vala:122 src/Views/NightLightView.vala:38
-#, fuzzy
-msgid "Schedule"
-msgstr "Planifică:"
-
-#: src/DisplayPlug.vala:123
-#, fuzzy
-msgid "Color temperature"
-msgstr "Temperatura de culoare:"
-
-#: src/DisplayPlug.vala:124
+#: src/DisplayPlug.vala:107
 msgid "Color Blindness"
 msgstr ""
 
-#: src/DisplayPlug.vala:125
+#: src/DisplayPlug.vala:108
 msgid "Color Vision Deficiency"
 msgstr ""
 
-#: src/DisplayPlug.vala:126 src/Views/FiltersView.vala:129
+#: src/DisplayPlug.vala:109 src/Views/FiltersView.vala:129
 msgid "Grayscale"
 msgstr ""
 
-#: src/DisplayPlug.vala:127
+#: src/DisplayPlug.vala:110
 msgid "Monochrome"
 msgstr ""
 
-#: src/DisplayPlug.vala:130
+#: src/DisplayPlug.vala:113
 #, fuzzy
 msgid "Rotation lock"
 msgstr "Blocare rotație:"
 
-#: src/Interfaces/MutterDisplayConfig.vala:58
+#: src/DisplayPlug.vala:118 src/Views/NightLightView.vala:38
+#, fuzzy
+msgid "Schedule"
+msgstr "Planifică:"
+
+#: src/DisplayPlug.vala:119
+#, fuzzy
+msgid "Color temperature"
+msgstr "Temperatura de culoare:"
+
+#: src/Interfaces/MutterDisplayConfig.vala:60
 msgid "Clockwise"
 msgstr "Ace de ceas"
 
-#: src/Interfaces/MutterDisplayConfig.vala:60
+#: src/Interfaces/MutterDisplayConfig.vala:62
 msgid "Upside-down"
 msgstr "Răsturnat"
 
-#: src/Interfaces/MutterDisplayConfig.vala:62
+#: src/Interfaces/MutterDisplayConfig.vala:64
 msgid "Counterclockwise"
 msgstr "Contrar acelor de ceas"
 
-#: src/Interfaces/MutterDisplayConfig.vala:64
+#: src/Interfaces/MutterDisplayConfig.vala:66
 msgid "Flipped"
 msgstr "Răsturnat"
 
-#: src/Interfaces/MutterDisplayConfig.vala:66
+#: src/Interfaces/MutterDisplayConfig.vala:68
 msgid "Flipped Clockwise"
 msgstr "Întors spre dreapta"
 
-#: src/Interfaces/MutterDisplayConfig.vala:68
+#: src/Interfaces/MutterDisplayConfig.vala:70
 msgid "Flipped Upside-down"
 msgstr "Flipped Upsidedown"
 
-#: src/Interfaces/MutterDisplayConfig.vala:70
+#: src/Interfaces/MutterDisplayConfig.vala:72
 msgid "Flipped Counterclockwise"
 msgstr "Întors la stânga"
 
-#: src/Interfaces/MutterDisplayConfig.vala:72 src/Views/FiltersView.vala:14
+#: src/Interfaces/MutterDisplayConfig.vala:74 src/Views/FiltersView.vala:14
 msgid "None"
 msgstr "Nici unul"
 
-#: src/Objects/VirtualMonitor.vala:110
+#: src/Objects/VirtualMonitor.vala:133
 msgid "Mirrored Display"
 msgstr "Ecranul reflectat"
 
@@ -254,40 +254,40 @@ msgstr "Mai cald"
 msgid "Less Color"
 msgstr "Mai puțin cald"
 
-#: src/Widgets/DisplayWidget.vala:109
+#: src/Widgets/DisplayWidget.vala:100
 #, fuzzy
 #| msgid "Use This Display:"
 msgid "Use This Display"
 msgstr "Utilizați acest afișaj:"
 
-#: src/Widgets/DisplayWidget.vala:119
+#: src/Widgets/DisplayWidget.vala:110
 #, fuzzy
 #| msgid "Resolution:"
 msgid "Resolution"
 msgstr "Rezoluţie:"
 
-#: src/Widgets/DisplayWidget.vala:147
+#: src/Widgets/DisplayWidget.vala:135
 msgid "Refresh Rate"
 msgstr ""
 
-#: src/Widgets/DisplayWidget.vala:219
+#: src/Widgets/DisplayWidget.vala:201
 msgid "Other…"
 msgstr ""
 
-#: src/Widgets/DisplayWidget.vala:293
+#: src/Widgets/DisplayWidget.vala:263
 msgid "Configure display"
 msgstr "Configurați afișarea"
 
-#: src/Widgets/DisplayWidget.vala:490
+#: src/Widgets/DisplayWidget.vala:425
 #, c-format
 msgid "%g Hz"
 msgstr ""
 
-#: src/Widgets/DisplayWidget.vala:557
+#: src/Widgets/DisplayWidget.vala:522
 msgid "Is the primary display"
 msgstr "Este afișajul principal"
 
-#: src/Widgets/DisplayWidget.vala:560
+#: src/Widgets/DisplayWidget.vala:525
 msgid "Set as primary display"
 msgstr "Setați ca afișaj principal"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-19 21:42+0000\n"
+"POT-Creation-Date: 2026-12-13 20:09+0000\n"
 "PO-Revision-Date: 2024-09-29 02:16+0000\n"
 "Last-Translator: David Hewitt <davidmhewitt@gmail.com>\n"
 "Language-Team: English (United Kingdom) <https://l10n.elementary.io/projects/"
@@ -31,70 +31,72 @@ msgstr "Configure resolution and position of monitors and projectors"
 msgid "elementary, Inc."
 msgstr "elementary, Inc."
 
-#: data/display.metainfo.xml.in:35 data/display.metainfo.xml.in:47
-#: data/display.metainfo.xml.in:63 data/display.metainfo.xml.in:78
-#: data/display.metainfo.xml.in:96 data/display.metainfo.xml.in:109
-#: data/display.metainfo.xml.in:126
+#: data/display.metainfo.xml.in:35 data/display.metainfo.xml.in:51
+#: data/display.metainfo.xml.in:64 data/display.metainfo.xml.in:78
+#: data/display.metainfo.xml.in:90 data/display.metainfo.xml.in:106
+#: data/display.metainfo.xml.in:121 data/display.metainfo.xml.in:139
+#: data/display.metainfo.xml.in:152 data/display.metainfo.xml.in:169
 msgid "Minor updates:"
 msgstr "Minor updates:"
 
-#: data/display.metainfo.xml.in:37 data/display.metainfo.xml.in:52
+#: data/display.metainfo.xml.in:37 data/display.metainfo.xml.in:53
 #: data/display.metainfo.xml.in:66 data/display.metainfo.xml.in:80
-#: data/display.metainfo.xml.in:98 data/display.metainfo.xml.in:111
-#: data/display.metainfo.xml.in:128
+#: data/display.metainfo.xml.in:95 data/display.metainfo.xml.in:109
+#: data/display.metainfo.xml.in:123 data/display.metainfo.xml.in:141
+#: data/display.metainfo.xml.in:154 data/display.metainfo.xml.in:171
 msgid "Updated translations"
 msgstr "Updated translations"
 
-#: data/display.metainfo.xml.in:49
+#: data/display.metainfo.xml.in:92
 msgid "Fix missing settings URI handlers"
 msgstr "Fix missing settings URI handlers"
 
-#: data/display.metainfo.xml.in:50
+#: data/display.metainfo.xml.in:93
 msgid "Dragging displays is now smoother"
 msgstr "Dragging displays is now smoother"
 
-#: data/display.metainfo.xml.in:51
+#: data/display.metainfo.xml.in:94
 msgid "Show an error dialog if errors occur"
 msgstr "Show an error dialog if errors occur"
 
-#: data/display.metainfo.xml.in:65
+#: data/display.metainfo.xml.in:108
 msgid "Redesign Night Light View"
 msgstr "Redesign Night Light View"
 
-#: data/display.metainfo.xml.in:87
+#: data/display.metainfo.xml.in:130
 msgid "Improvements:"
 msgstr "Improvements:"
 
-#: data/display.metainfo.xml.in:89
+#: data/display.metainfo.xml.in:132
 msgid "Move resolutions with a different aspect ratio to a submenu"
 msgstr "Move resolutions with a different aspect ratio to a submenu"
 
-#: data/display.metainfo.xml.in:90
+#: data/display.metainfo.xml.in:133
 msgid "Improve brightness in the dark style"
 msgstr "Improve brightness in the dark style"
 
-#: data/display.metainfo.xml.in:92 data/display.metainfo.xml.in:105
-#: data/display.metainfo.xml.in:122
+#: data/display.metainfo.xml.in:135 data/display.metainfo.xml.in:148
+#: data/display.metainfo.xml.in:165
 msgid "Fixes:"
 msgstr "Fixes:"
 
-#: data/display.metainfo.xml.in:94
+#: data/display.metainfo.xml.in:137
 msgid "Show display name on all workspaces"
 msgstr "Show display name on all workspaces"
 
-#: data/display.metainfo.xml.in:107
+#: data/display.metainfo.xml.in:150
 msgid "Ensure the \"Use this display\" switch works in more circumstances"
 msgstr "Ensure the \"Use this display\" switch works in more circumstances"
 
-#: data/display.metainfo.xml.in:118
+#: data/display.metainfo.xml.in:161
 msgid "New features:"
 msgstr "New features:"
 
-#: data/display.metainfo.xml.in:120
+#: data/display.metainfo.xml.in:163
 msgid "Support 3× scaling"
 msgstr "Support 3× scaling"
 
-#: data/display.metainfo.xml.in:124
+#: data/display.metainfo.xml.in:167
 msgid "Reliably detect accelerometers"
 msgstr "Reliably detect accelerometers"
 

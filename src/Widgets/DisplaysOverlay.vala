@@ -39,10 +39,12 @@ public class Display.DisplaysOverlay : Gtk.Box {
     private int default_y_margin = 0;
 
     private unowned Display.MonitorManager monitor_manager;
-    private static GalaDBus gala_dbus = null;
     public int active_displays { get; set; default = 0; }
+    /// Number of inactive displays. This should never be decreased. Always go up from 0
+    private int inactive_displays = 0;
 
     private List<DisplayWidget> display_widgets;
+
     private DisplayWidget? dragging_display = null;
     public bool only_display {
         get {
@@ -70,6 +72,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
     };
 
     private Gtk.GestureDrag drag_gesture;
+    private MonitorLabel[] monitor_labels = {};
 
     construct {
         add_css_class (Granite.STYLE_CLASS_VIEW);
@@ -87,10 +90,14 @@ public class Display.DisplaysOverlay : Gtk.Box {
         add_controller (drag_gesture);
 
         monitor_manager = Display.MonitorManager.get_default ();
-        monitor_manager.notify["virtual-monitor-number"].connect (() => rescan_displays ());
+        monitor_manager.notify["virtual-monitor-number"].connect (rescan_displays);
+        monitor_manager.monitors_changed.connect (rescan_displays);
         rescan_displays ();
 
         overlay.get_child_position.connect (get_child_position);
+
+        map.connect (show_windows);
+        unmap.connect (hide_windows);
     }
 
     static construct {
@@ -102,20 +109,6 @@ public class Display.DisplaysOverlay : Gtk.Box {
             display_provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
-
-        GLib.Bus.get_proxy.begin<GalaDBus> (
-            GLib.BusType.SESSION,
-            "org.pantheon.gala.daemon",
-            "/org/pantheon/gala/daemon",
-            GLib.DBusProxyFlags.NONE,
-            null,
-            (obj, res) => {
-            try {
-                gala_dbus = GLib.Bus.get_proxy.end (res);
-            } catch (GLib.Error e) {
-                critical (e.message);
-            }
-        });
     }
 
     private double prev_dx = 0;
@@ -129,10 +122,12 @@ public class Display.DisplaysOverlay : Gtk.Box {
         Gtk.Allocation alloc;
         prev_dx = 0;
         prev_dy = 0;
-        foreach (var display_widget in display_widgets) {
+        foreach (unowned var display_widget in display_widgets) {
             get_child_position (display_widget, out alloc);
             if (start_rect.intersect (alloc, null)) {
-                dragging_display = display_widget;
+                if (display_widget.virtual_monitor.is_active) {
+                    dragging_display = display_widget;
+                }
                 break;
             }
         }
@@ -160,34 +155,39 @@ public class Display.DisplaysOverlay : Gtk.Box {
     // virtual monitor geometry and any offsets when dragging.
     private bool get_child_position (Gtk.Widget widget, out Gdk.Rectangle allocation) {
         allocation = Gdk.Rectangle ();
-        if (current_width != get_width () ||
-            current_height != get_height ()) {
+        if ((current_width != (get_width () - inactive_displays > 0 ? 96 : 0)) ||
+            (current_height != get_height ())) {
 
             calculate_ratio ();
         }
 
-        if (widget is DisplayWidget) {
-            var display_widget = (DisplayWidget) widget;
-
-            int x, y, width, height;
-            display_widget.get_virtual_monitor_geometry (out x, out y, out width, out height);
-            var x_start = (int) Math.round (x * current_ratio);
-            var y_start = (int) Math.round (y * current_ratio);
-            var x_end = (int) Math.round ((x + width) * current_ratio);
-            var y_end = (int) Math.round ((y + height) * current_ratio);
-            allocation.x = default_x_margin + x_start;
-            allocation.y = default_y_margin + y_start;
-            allocation.width = x_end - x_start;
-            allocation.height = y_end - y_start;
+        if (!(widget is DisplayWidget) || !((DisplayWidget)widget).virtual_monitor.is_active) {
+            int n_inactive = widget.get_data<int> ("n-inactive");
+            allocation.x = 0;
+            allocation.width = 96;
+            allocation.height = 96;
+            allocation.y = (n_inactive - 1) * allocation.height;
             return true;
         }
 
-        return false;
+
+        int x, y, width, height;
+        var display_widget = (DisplayWidget) widget;
+        display_widget.get_virtual_monitor_geometry (out x, out y, out width, out height);
+        var x_start = (int) Math.round (x * current_ratio);
+        var y_start = (int) Math.round (y * current_ratio);
+        var x_end = (int) Math.round ((x + width) * current_ratio);
+        var y_end = (int) Math.round ((y + height) * current_ratio);
+        allocation.x = default_x_margin + x_start;
+        allocation.y = default_y_margin + y_start;
+        allocation.width = x_end - x_start;
+        allocation.height = y_end - y_start;
+
+        return true;
     }
 
     public void rescan_displays () {
         scanning = true;
-
         display_widgets.@foreach ((display_widget) => {
             overlay.remove_overlay (display_widget);
             display_widget.destroy ();
@@ -195,60 +195,57 @@ public class Display.DisplaysOverlay : Gtk.Box {
         });
 
         active_displays = 0;
+        inactive_displays = 0;
+
         foreach (var virtual_monitor in monitor_manager.virtual_monitors) {
-            active_displays += virtual_monitor.is_active ? 1 : 0;
             add_output (virtual_monitor);
         }
 
+        show_windows ();
         change_active_displays_sensitivity ();
         calculate_ratio ();
         scanning = false;
     }
 
-    public void show_windows () requires (gala_dbus != null) {
+    public void show_windows () {
+        hide_windows ();
+
         if (monitor_manager.is_mirrored) {
             return;
         }
 
-        MonitorLabelInfo[] label_infos = {};
-
         foreach (unowned var widget in display_widgets) {
             if (widget.virtual_monitor.is_active) {
-                label_infos += MonitorLabelInfo () {
-                    monitor = label_infos.length,
-                    label = widget.virtual_monitor.get_display_name (),
-                    background_color = widget.bg_color,
-                    text_color = widget.text_color,
-                    x = widget.virtual_monitor.current_x,
-                    y = widget.virtual_monitor.current_y
-                };
+                var monitor_label = new MonitorLabel (
+                    monitor_labels.length, widget.virtual_monitor.get_display_name (),
+                    widget.bg_color, widget.text_color
+                );
+                monitor_label.present ();
+                monitor_labels += monitor_label;
             }
-        }
-
-        try {
-            gala_dbus.show_monitor_labels (label_infos);
-        } catch (Error e) {
-            warning ("Couldn't show monitor labels: %s", e.message);
         }
     }
 
-    public void hide_windows () requires (gala_dbus != null) {
-        try {
-            gala_dbus.hide_monitor_labels ();
-        } catch (Error e) {
-            warning ("Couldn't hide monitor labels: %s", e.message);
+    public void hide_windows () {
+        foreach (var monitor_label in monitor_labels) {
+            monitor_label.destroy ();
         }
+        monitor_labels = {};
     }
 
     private void change_active_displays_sensitivity () {
+
     }
 
     private void check_configuration_change () {
         // check if valid (connected)
         int active_display_count = 0;
+        int inactive_displays = 0;
         foreach (unowned var dw in display_widgets) {
             if (dw.virtual_monitor.is_active) {
                 active_display_count++;
+            } else {
+                inactive_displays++;
             }
         }
 
@@ -307,8 +304,14 @@ public class Display.DisplaysOverlay : Gtk.Box {
         int added_height = 0;
         int max_width = int.MIN;
         int max_height = int.MIN;
+        int min_x = int.MAX;
+        int min_y = int.MAX;
 
         foreach (unowned var display_widget in display_widgets) {
+            if (!display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
             int x, y, width, height;
             display_widget.get_virtual_monitor_geometry (out x, out y, out width, out height);
 
@@ -316,16 +319,39 @@ public class Display.DisplaysOverlay : Gtk.Box {
             added_height += height;
             max_width = int.max (max_width, x + width);
             max_height = int.max (max_height, y + height);
+            min_x = int.min (min_x, x);
+            min_y = int.min (min_y, y);
         }
 
+        // Origin may not be at (0, 0) while a monitor is marked inactive but not yet applied
+        max_width -= min_x;
+        max_height -= min_y;
+
         current_width = get_width ();
+        current_width -= inactive_displays > 0 ? 96 : 0;
         current_height = get_height ();
         current_ratio = double.min (
-            (double) (get_width () - 24) / (double) added_width,
-            (double) (get_height () - 24) / (double) added_height
+            (double) (current_width - 24) / (double) added_width,
+            (double) (current_height - 24) / (double) added_height
         );
-        default_x_margin = (int) ((get_width () - max_width * current_ratio) / 2);
-        default_y_margin = (int) ((get_height () - max_height * current_ratio) / 2);
+
+
+        default_x_margin = (int) (current_width - (max_width * current_ratio)) / 2;
+        default_x_margin += inactive_displays > 0 ? 96 : 0; // Allow for width of inactive widgets
+        default_x_margin -= (int) (min_x * current_ratio); // Allow for origin not being at 0, 0
+        default_y_margin = (int) ((current_height - (max_height * current_ratio)) / 2);
+        default_y_margin -= (int) (min_y * current_ratio); // Allow for origin not being at 0, 0
+    }
+
+    private void refresh_inactive_display_indexes () {
+        inactive_displays = 0;
+
+        foreach (unowned var display_widget in display_widgets) {
+            if (!display_widget.virtual_monitor.is_active) {
+                inactive_displays++;
+                display_widget.set_data<int> ("n-inactive", inactive_displays);
+            }
+        }
     }
 
     private void add_output (Display.VirtualMonitor virtual_monitor) {
@@ -339,6 +365,13 @@ public class Display.DisplaysOverlay : Gtk.Box {
         overlay.add_overlay (display_widget);
         display_widgets.append (display_widget);
 
+        if (virtual_monitor.is_active) {
+            active_displays++;
+        } else {
+            inactive_displays++;
+            display_widget.set_data<int> ("n-inactive", inactive_displays);
+        }
+
         display_widget.set_as_primary.connect (() => set_as_primary (display_widget.virtual_monitor));
 
         display_widget.check_position.connect (() => {
@@ -346,23 +379,32 @@ public class Display.DisplaysOverlay : Gtk.Box {
         });
 
         display_widget.configuration_changed.connect (check_configuration_change);
-        display_widget.active_changed.connect (() => {
-            active_displays += virtual_monitor.is_active ? 1 : -1;
-            change_active_displays_sensitivity ();
-            check_configuration_change ();
-            calculate_ratio ();
-        });
 
-        if (!monitor_manager.is_mirrored && virtual_monitor.is_active) {
-            show_windows ();
-        }
+        display_widget.active_changed.connect (() => {
+            if (virtual_monitor.is_active) {
+                refresh_inactive_display_indexes ();
+                display_widget.steal_data<int> ("n-inactive");
+                active_displays++;
+            } else {
+                inactive_displays++;
+                display_widget.set_data<int> ("n-inactive", inactive_displays);
+                active_displays--;
+            }
+
+            monitor_manager.on_virtual_monitor_active_changed (display_widget.virtual_monitor);
+            configuration_changed (true);
+        });
     }
 
     private void set_as_primary (Display.VirtualMonitor new_primary) {
-        foreach (unowned var widget in display_widgets) {
-            var virtual_monitor = widget.virtual_monitor;
+        foreach (unowned var display_widget in display_widgets) {
+            if (!display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
+            var virtual_monitor = display_widget.virtual_monitor;
             var is_primary = virtual_monitor == new_primary;
-            widget.set_primary (is_primary);
+            display_widget.set_primary (is_primary);
             virtual_monitor.primary = is_primary;
         }
 
@@ -395,9 +437,21 @@ public class Display.DisplaysOverlay : Gtk.Box {
         bool moved = false,
         uint level = 0
     ) {
+        if (!changed_widget.virtual_monitor.is_active) {
+            return moved;
+        }
+        if (level > 10) {
+            warning ("Depth of edges alignment recursion exceeds limit (10)");
+            return moved;
+        }
+
         int x, y, width, height;
         Gdk.Rectangle overlap;
         foreach (unowned var other_display_widget in display_widgets) {
+            if (!other_display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
             if (other_display_widget == changed_widget) {
                 continue;
             }
@@ -473,6 +527,10 @@ public class Display.DisplaysOverlay : Gtk.Box {
         int min_y = int.MAX;
 
         foreach (unowned var display_widget in display_widgets) {
+            if (!display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
             int x, y, width, height;
             // assert (display_widget.delta_x == 0 && display_widget.delta_y == 0);
             display_widget.get_virtual_monitor_geometry (
@@ -490,6 +548,10 @@ public class Display.DisplaysOverlay : Gtk.Box {
         }
 
         foreach (unowned var display_widget in display_widgets) {
+            if (!display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
             int x, y, width, height;
             display_widget.get_virtual_monitor_geometry (
                 out x,
@@ -519,8 +581,11 @@ public class Display.DisplaysOverlay : Gtk.Box {
             return false;
         }
 
+        if (!changed_widget.virtual_monitor.is_active) {
+            return moved;
+        }
         if (level > 10) {
-            warning ("Depth of recursion exceeds limit (10)");
+            warning ("Depth of intersection checks recursion exceeds limit (10)");
             return moved;
         }
 
@@ -534,6 +599,10 @@ public class Display.DisplaysOverlay : Gtk.Box {
 
         Gdk.Rectangle src_rect = { x, y, width, height };
         foreach (unowned var other_display_widget in display_widgets) {
+            if (!other_display_widget.virtual_monitor.is_active) {
+                continue;
+            }
+
             int distance_x = 0;
             int distance_y = 0;
             if (other_display_widget == changed_widget) {
