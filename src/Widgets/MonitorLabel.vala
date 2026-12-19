@@ -67,7 +67,12 @@ public class Display.MonitorLabel : Gtk.Window, PantheonWayland.ExtendedBehavior
             xdisplay.change_property (window, prop, X.XA_STRING, 8, 0, (uchar[]) value, value.length);
         } else {
             connect_to_shell ();
+#if HAVE_PANTHEON_WAYLAND_MONITOR_LABEL
             make_monitor_label (index);
+#else
+            // Older stable Pantheon Wayland builds do not expose monitor-label placement.
+            debug ("Pantheon Wayland does not support monitor-label placement in this build.");
+#endif
         }
     }
 }

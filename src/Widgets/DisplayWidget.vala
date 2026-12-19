@@ -26,7 +26,7 @@ public struct Display.Resolution {
     bool is_current;
 }
 
-public class Display.DisplayWidget : Gtk.Box {
+public class Display.DisplayWidget : Gtk.Box, Display.MonitorLayoutItem {
     public signal void set_as_primary ();
     public signal void check_position ();
     public signal void configuration_changed ();
@@ -537,6 +537,10 @@ public class Display.DisplayWidget : Gtk.Box {
         natural_size = minimum_size;
     }
 
+    public bool is_active () {
+        return virtual_monitor.is_active;
+    }
+
     public void get_virtual_monitor_geometry (out int x, out int y, out int width, out int height) {
         x = virtual_monitor.x;
         y = virtual_monitor.y;
@@ -545,23 +549,57 @@ public class Display.DisplayWidget : Gtk.Box {
     }
 
     public void set_virtual_monitor_geometry (int x, int y, int width, int height) {
-        virtual_monitor.x = x;
-        virtual_monitor.y = y;
-        real_width = width;
-        real_height = height;
+        bool changed = false;
 
-        queue_resize ();
+        if (virtual_monitor.x != x || virtual_monitor.y != y) {
+            virtual_monitor.set_position (x, y);
+            changed = true;
+        }
+
+        if (real_width != width) {
+            real_width = width;
+            changed = true;
+        }
+
+        if (real_height != height) {
+            real_height = height;
+            changed = true;
+        }
+
+        if (changed) {
+            queue_resize ();
+        }
     }
 
     public void move_x (int dx) {
+        if (dx == 0) {
+            return;
+        }
+
         virtual_monitor.x += dx;
         queue_resize ();
     }
 
     public void move_y (int dy) {
+        if (dy == 0) {
+            return;
+        }
+
         virtual_monitor.y += dy;
         queue_resize ();
     }
+
+    // Apply a logical 2D move as one notification batch. Observers that
+    // react to either coordinate therefore see the completed position.
+    public void move_by (int dx, int dy) {
+        if (dx == 0 && dy == 0) {
+            return;
+        }
+
+        virtual_monitor.move_by (dx, dy);
+        queue_resize ();
+    }
+
 
     public bool equals (DisplayWidget sibling) {
         return virtual_monitor.id == sibling.virtual_monitor.id;

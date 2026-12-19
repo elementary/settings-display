@@ -52,6 +52,31 @@ public class Display.VirtualMonitor : GLib.Object {
 
     public signal void modes_changed ();
 
+    // Update both coordinates as one logical position change. Observers
+    // reacting to either property will see the completed position.
+    public void set_position (int x, int y) {
+        if (this.x == x && this.y == y) {
+            return;
+        }
+
+        freeze_notify ();
+        if (this.x != x) {
+            this.x = x;
+        }
+        if (this.y != y) {
+            this.y = y;
+        }
+        thaw_notify ();
+    }
+
+    public void move_by (int dx, int dy) {
+        if (dx == 0 && dy == 0) {
+            return;
+        }
+
+        set_position (x + dx, y + dy);
+    }
+
     public double scale {
         get {
             return ((Scale) available_scales.selected_item).scale;
