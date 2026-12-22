@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: audience\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-19 21:42+0000\n"
+"POT-Creation-Date: 2026-12-13 20:09+0000\n"
 "PO-Revision-Date: 2024-11-28 11:16+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese <https://l10n.elementary.io/projects/switchboard/"
@@ -28,97 +28,97 @@ msgstr "Ecrãs"
 msgid "Configure resolution and position of monitors and projectors"
 msgstr "Configurar a resolução e a posição dos monitores e projetores"
 
-#: src/DisplayPlug.vala:56 src/DisplayPlug.vala:121 src/DisplayPlug.vala:122
-#: src/DisplayPlug.vala:123 src/Views/NightLightView.vala:8
+#: src/DisplayPlug.vala:58 src/DisplayPlug.vala:117 src/DisplayPlug.vala:118
+#: src/DisplayPlug.vala:119 src/Views/NightLightView.vala:8
 msgid "Night Light"
 msgstr "Luz noturna"
 
-#: src/DisplayPlug.vala:62 src/DisplayPlug.vala:124 src/DisplayPlug.vala:125
-#: src/DisplayPlug.vala:126 src/DisplayPlug.vala:127
+#: src/DisplayPlug.vala:64 src/DisplayPlug.vala:107 src/DisplayPlug.vala:108
+#: src/DisplayPlug.vala:109 src/DisplayPlug.vala:110
 msgid "Filters"
 msgstr "Filtros"
 
-#: src/DisplayPlug.vala:116
+#: src/DisplayPlug.vala:102
 msgid "Screen Resolution"
 msgstr "Resolução do Ecrã"
 
-#: src/DisplayPlug.vala:117
+#: src/DisplayPlug.vala:103
 msgid "Primary display"
 msgstr "Ecrã principal"
 
-#: src/DisplayPlug.vala:118
+#: src/DisplayPlug.vala:104
 msgid "Screen mirroring"
 msgstr "Espelhamento de ecrã"
 
-#: src/DisplayPlug.vala:119 src/Widgets/DisplayWidget.vala:133
+#: src/DisplayPlug.vala:105 src/Widgets/DisplayWidget.vala:125
 msgid "Screen Rotation"
 msgstr "Rotação do Ecrã"
 
-#: src/DisplayPlug.vala:120 src/Widgets/DisplayWidget.vala:261
+#: src/DisplayPlug.vala:106 src/Widgets/DisplayWidget.vala:231
 msgid "Scaling factor"
 msgstr "Fator de escala"
 
-#: src/DisplayPlug.vala:122 src/Views/NightLightView.vala:38
-msgid "Schedule"
-msgstr "Agendar"
-
-#: src/DisplayPlug.vala:123
-msgid "Color temperature"
-msgstr "Temperatura da cor"
-
-#: src/DisplayPlug.vala:124
+#: src/DisplayPlug.vala:107
 msgid "Color Blindness"
 msgstr "Daltonismo"
 
-#: src/DisplayPlug.vala:125
+#: src/DisplayPlug.vala:108
 msgid "Color Vision Deficiency"
 msgstr "Deficiência de visão a cores"
 
-#: src/DisplayPlug.vala:126 src/Views/FiltersView.vala:129
+#: src/DisplayPlug.vala:109 src/Views/FiltersView.vala:129
 msgid "Grayscale"
 msgstr "Escala de cinzentos"
 
-#: src/DisplayPlug.vala:127
+#: src/DisplayPlug.vala:110
 msgid "Monochrome"
 msgstr "Monocromático"
 
-#: src/DisplayPlug.vala:130
+#: src/DisplayPlug.vala:113
 msgid "Rotation lock"
 msgstr "Bloqueio da rotação"
 
-#: src/Interfaces/MutterDisplayConfig.vala:58
+#: src/DisplayPlug.vala:118 src/Views/NightLightView.vala:38
+msgid "Schedule"
+msgstr "Agendar"
+
+#: src/DisplayPlug.vala:119
+msgid "Color temperature"
+msgstr "Temperatura da cor"
+
+#: src/Interfaces/MutterDisplayConfig.vala:60
 msgid "Clockwise"
 msgstr "Sentido Horário"
 
-#: src/Interfaces/MutterDisplayConfig.vala:60
+#: src/Interfaces/MutterDisplayConfig.vala:62
 msgid "Upside-down"
 msgstr "Invertido"
 
-#: src/Interfaces/MutterDisplayConfig.vala:62
+#: src/Interfaces/MutterDisplayConfig.vala:64
 msgid "Counterclockwise"
 msgstr "Sentido Anti-Horário"
 
-#: src/Interfaces/MutterDisplayConfig.vala:64
+#: src/Interfaces/MutterDisplayConfig.vala:66
 msgid "Flipped"
 msgstr "Invertido"
 
-#: src/Interfaces/MutterDisplayConfig.vala:66
+#: src/Interfaces/MutterDisplayConfig.vala:68
 msgid "Flipped Clockwise"
 msgstr "Sentido Horário"
 
-#: src/Interfaces/MutterDisplayConfig.vala:68
+#: src/Interfaces/MutterDisplayConfig.vala:70
 msgid "Flipped Upside-down"
 msgstr "Verticalmente invertido"
 
-#: src/Interfaces/MutterDisplayConfig.vala:70
+#: src/Interfaces/MutterDisplayConfig.vala:72
 msgid "Flipped Counterclockwise"
 msgstr "Sentido Anti-Horário"
 
-#: src/Interfaces/MutterDisplayConfig.vala:72 src/Views/FiltersView.vala:14
+#: src/Interfaces/MutterDisplayConfig.vala:74 src/Views/FiltersView.vala:14
 msgid "None"
 msgstr "Nenhuma"
 
-#: src/Objects/VirtualMonitor.vala:110
+#: src/Objects/VirtualMonitor.vala:133
 msgid "Mirrored Display"
 msgstr "Ecrãs Espelhados"
 
@@ -253,36 +253,36 @@ msgstr "Mais cor"
 msgid "Less Color"
 msgstr "Menos cor"
 
-#: src/Widgets/DisplayWidget.vala:109
+#: src/Widgets/DisplayWidget.vala:100
 msgid "Use This Display"
 msgstr "Usar Este Ecrã"
 
-#: src/Widgets/DisplayWidget.vala:119
+#: src/Widgets/DisplayWidget.vala:110
 msgid "Resolution"
 msgstr "Resolução"
 
-#: src/Widgets/DisplayWidget.vala:147
+#: src/Widgets/DisplayWidget.vala:135
 msgid "Refresh Rate"
 msgstr "Taxa de atualização"
 
-#: src/Widgets/DisplayWidget.vala:219
+#: src/Widgets/DisplayWidget.vala:201
 msgid "Other…"
 msgstr "Outra…"
 
-#: src/Widgets/DisplayWidget.vala:293
+#: src/Widgets/DisplayWidget.vala:263
 msgid "Configure display"
 msgstr "Configurar ecrã"
 
-#: src/Widgets/DisplayWidget.vala:490
+#: src/Widgets/DisplayWidget.vala:425
 #, c-format
 msgid "%g Hz"
 msgstr "%g Hz"
 
-#: src/Widgets/DisplayWidget.vala:557
+#: src/Widgets/DisplayWidget.vala:522
 msgid "Is the primary display"
 msgstr "É o ecrã principal"
 
-#: src/Widgets/DisplayWidget.vala:560
+#: src/Widgets/DisplayWidget.vala:525
 msgid "Set as primary display"
 msgstr "Definir como ecrã principal"
 

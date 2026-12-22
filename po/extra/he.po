@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-19 21:42+0000\n"
+"POT-Creation-Date: 2026-12-13 20:09+0000\n"
 "PO-Revision-Date: 2025-10-30 09:55+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://l10n.elementaryos.org/projects/settings/"
@@ -31,70 +31,72 @@ msgstr "הגדרת הרזולוציה ומיקומם של מסכים ומקרנ�
 msgid "elementary, Inc."
 msgstr "elementary בע״מ."
 
-#: data/display.metainfo.xml.in:35 data/display.metainfo.xml.in:47
-#: data/display.metainfo.xml.in:63 data/display.metainfo.xml.in:78
-#: data/display.metainfo.xml.in:96 data/display.metainfo.xml.in:109
-#: data/display.metainfo.xml.in:126
+#: data/display.metainfo.xml.in:35 data/display.metainfo.xml.in:51
+#: data/display.metainfo.xml.in:64 data/display.metainfo.xml.in:78
+#: data/display.metainfo.xml.in:90 data/display.metainfo.xml.in:106
+#: data/display.metainfo.xml.in:121 data/display.metainfo.xml.in:139
+#: data/display.metainfo.xml.in:152 data/display.metainfo.xml.in:169
 msgid "Minor updates:"
 msgstr "עדכונים משניים:"
 
-#: data/display.metainfo.xml.in:37 data/display.metainfo.xml.in:52
+#: data/display.metainfo.xml.in:37 data/display.metainfo.xml.in:53
 #: data/display.metainfo.xml.in:66 data/display.metainfo.xml.in:80
-#: data/display.metainfo.xml.in:98 data/display.metainfo.xml.in:111
-#: data/display.metainfo.xml.in:128
+#: data/display.metainfo.xml.in:95 data/display.metainfo.xml.in:109
+#: data/display.metainfo.xml.in:123 data/display.metainfo.xml.in:141
+#: data/display.metainfo.xml.in:154 data/display.metainfo.xml.in:171
 msgid "Updated translations"
 msgstr "תרגומים עודכנו"
 
-#: data/display.metainfo.xml.in:49
+#: data/display.metainfo.xml.in:92
 msgid "Fix missing settings URI handlers"
 msgstr "תוקנו הגדרות חסרות במטפלי כתובות מלאות"
 
-#: data/display.metainfo.xml.in:50
+#: data/display.metainfo.xml.in:93
 msgid "Dragging displays is now smoother"
 msgstr "גרירת התצוגות חלקה יותר מעכשיו"
 
-#: data/display.metainfo.xml.in:51
+#: data/display.metainfo.xml.in:94
 msgid "Show an error dialog if errors occur"
 msgstr "תוצג חלונית שגיאה אם מתרחשת שגיאה"
 
-#: data/display.metainfo.xml.in:65
+#: data/display.metainfo.xml.in:108
 msgid "Redesign Night Light View"
 msgstr "עיצוב מחדש של תצוגת תאורת לילה"
 
-#: data/display.metainfo.xml.in:87
+#: data/display.metainfo.xml.in:130
 msgid "Improvements:"
 msgstr "שיפורים:"
 
-#: data/display.metainfo.xml.in:89
+#: data/display.metainfo.xml.in:132
 msgid "Move resolutions with a different aspect ratio to a submenu"
 msgstr "רזולוציות עם יחס תצוגה שונה עברו לתת־תפריט"
 
-#: data/display.metainfo.xml.in:90
+#: data/display.metainfo.xml.in:133
 msgid "Improve brightness in the dark style"
 msgstr "הבהירות בסגנון הכהה השתפרה"
 
-#: data/display.metainfo.xml.in:92 data/display.metainfo.xml.in:105
-#: data/display.metainfo.xml.in:122
+#: data/display.metainfo.xml.in:135 data/display.metainfo.xml.in:148
+#: data/display.metainfo.xml.in:165
 msgid "Fixes:"
 msgstr "תיקונים:"
 
-#: data/display.metainfo.xml.in:94
+#: data/display.metainfo.xml.in:137
 msgid "Show display name on all workspaces"
 msgstr "הצגת שם התצוגה על כל מרחבי העבודה"
 
-#: data/display.metainfo.xml.in:107
+#: data/display.metainfo.xml.in:150
 msgid "Ensure the \"Use this display\" switch works in more circumstances"
 msgstr "התבצע וידוא שהמתג „להשתמש בתצוגה זו” עובדת בנסיבות נוספות"
 
-#: data/display.metainfo.xml.in:118
+#: data/display.metainfo.xml.in:161
 msgid "New features:"
 msgstr "יכולות חדשות:"
 
-#: data/display.metainfo.xml.in:120
+#: data/display.metainfo.xml.in:163
 msgid "Support 3× scaling"
 msgstr "תמיכה בהתאמת גודל פי 3"
 
-#: data/display.metainfo.xml.in:124
+#: data/display.metainfo.xml.in:167
 msgid "Reliably detect accelerometers"
 msgstr "זיהוי אמין של חיישני תאוצה"
 
