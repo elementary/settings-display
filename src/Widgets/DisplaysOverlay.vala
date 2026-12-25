@@ -111,8 +111,8 @@ public class Display.DisplaysOverlay : Gtk.Box {
         );
     }
 
-    private double prev_dx = 0;
-    private double prev_dy = 0;
+    private double prev_offset_x = 0;
+    private double prev_offset_y = 0;
     private void on_drag_begin (double x, double y) {
         if (only_display) {
             return;
@@ -120,8 +120,8 @@ public class Display.DisplaysOverlay : Gtk.Box {
 
         Gdk.Rectangle start_rect = {(int) x, (int) y, 1, 1};
         Gtk.Allocation alloc;
-        prev_dx = 0;
-        prev_dy = 0;
+        prev_offset_x = 0;
+        prev_offset_y = 0;
         foreach (unowned var display_widget in display_widgets) {
             get_child_position (display_widget, out alloc);
             if (start_rect.intersect (alloc, null)) {
@@ -133,13 +133,16 @@ public class Display.DisplaysOverlay : Gtk.Box {
         }
     }
 
-    // dx & dy are screen offsets from the start of dragging
-    private void on_drag_update (double dx, double dy) {
+    // The handler is given the cumulative screen offset from the start of the
+    // drag, so the step applied here is how far that offset has moved since the
+    // previous update, converted into virtual monitor coordinates.
+    private void on_drag_update (double offset_x, double offset_y) {
         if (!only_display && dragging_display != null) {
-            dragging_display.move_x ((int) ((dx - prev_dx) / current_ratio));
-            dragging_display.move_y ((int) ((dy - prev_dy) / current_ratio));
-            prev_dx = dx;
-            prev_dy = dy;
+            var step_x = (int) ((offset_x - prev_offset_x) / current_ratio);
+            var step_y = (int) ((offset_y - prev_offset_y) / current_ratio);
+            dragging_display.move_by (step_x, step_y);
+            prev_offset_x = offset_x;
+            prev_offset_y = offset_y;
         }
     }
 
@@ -510,8 +513,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
                 }
             }
 
-            other_display_widget.move_x (-dx);
-            other_display_widget.move_y (-dy);
+            other_display_widget.move_by (-dx, -dy);
             moved = moved || dx != 0 || dy != 0;
             if (dx != 0 || dy != 0) {
                 align_edges (other_display_widget, moved, ++level);
@@ -649,8 +651,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
                    }
                 }
 
-                other_display_widget.move_x (distance_x);
-                other_display_widget.move_y (distance_y);
+                other_display_widget.move_by (distance_x, distance_y);
                 check_intersects (other_display_widget, moved, ++level);
             }
 

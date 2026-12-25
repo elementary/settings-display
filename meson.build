@@ -31,5 +31,6 @@ config_file = configure_file(
 subdir('data')
 subdir('src')
 subdir('po')
+subdir('tests')
 
 gnome.post_install(glib_compile_schemas: true)
