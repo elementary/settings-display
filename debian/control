@@ -11,7 +11,7 @@ Build-Depends: debhelper-compat (= 13),
                meson,
                valac
 Standards-Version: 4.1.1
-Homepage: https://github.com/elementary/switchboard-plug-display
+Homepage: https://github.com/elementary/settings-display
 
 Package: io.elementary.settings.display
 Architecture: any
